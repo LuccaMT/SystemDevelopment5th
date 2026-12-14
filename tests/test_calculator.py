@@ -113,7 +113,18 @@ class TestSubtraction:
 
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 3
+        b = 2
+        expected = 1
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
+
 
 
 class TestMultiplication:
@@ -121,7 +132,18 @@ class TestMultiplication:
 
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 6
+        b = 7
+        expected = 42
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
+
 
 
 class TestDivision:
@@ -129,7 +151,83 @@ class TestDivision:
 
     def test_divide_positive_numbers(self):
         """Test dividing positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 10
+        b = 5
+        expected = 2
+
+        # Act
+        result = calc.divide(a, b)
+
+        # Assert
+        assert result == expected
 
 
+    def test_divide_zero(self):
+        """Test dividing value zero."""
+        # Arrange
+        calc = Calculator()
+        a = 10
+        b = 0
+        expected = ValueError
 
+        # Raise error
+        with pytest.raises(expected) as error_msg:
+            calc.divide(a, b)
+        assert str(error_msg.value) == "Cannot divide by zero"
+
+
+class TestInputException:
+    """Tests for InvalidInputException."""
+
+    def test_raise_exception_pos_limit(self):
+        """Test raise InvalidInputException."""
+        calc = Calculator()
+        expected = InvalidInputException
+        a = 10000001
+        b = 1
+        with pytest.raises(expected) as excp_msg:
+            calc.add(a,b)
+        assert str(excp_msg.value) == "Input outside range"
+
+    def test_raise_exception_neg_limit(self):
+        """Test raise InvalidInputException."""
+        calc = Calculator()
+        expected = InvalidInputException
+        a = -1
+        b = -10000001
+        with pytest.raises(expected) as excp_msg:
+            calc.add(a, b)
+        assert str(excp_msg.value) == "Input outside range"
+
+    def test_boundary_values(self):
+        """Test boundary values input for a and b."""
+        calc = Calculator()
+        a = 1000000
+        b = -1000000
+        assert calc.add(a,b) == 0
+
+    def test_subtract_invalid_values(self):
+        """Test subtracting outside range values for a and b."""
+        calc = Calculator()
+        with pytest.raises(InvalidInputException):
+            calc.subtract(1000001, 1)
+        with pytest.raises(InvalidInputException):
+            calc.subtract(1, 1000001)
+
+    def test_multiply_invalid_values(self):
+        """Test multiplying outside range values for a and b."""
+        calc = Calculator()
+        with pytest.raises(InvalidInputException):
+            calc.multiply(1000001, 1)
+        with pytest.raises(InvalidInputException):
+            calc.multiply(1, 1000001)
+
+    def test_divide_invalid_values(self):
+        """Test dividing outside range values for a and b."""
+        calc = Calculator()
+        with pytest.raises(InvalidInputException):
+            calc.divide(1000001, 1)
+        with pytest.raises(InvalidInputException):
+            calc.divide(1, 1000001)
