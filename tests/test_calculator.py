@@ -202,14 +202,14 @@ class TestInputException:
         assert str(excp_msg.value) == "Input outside range"
 
     def test_boundary_values(self):
-        """Test boundary values input for a and b."""
+        """Test boundary values input for a and b, to kill mutants."""
         calc = Calculator()
         a = 1000000
         b = -1000000
         assert calc.add(a,b) == 0
 
     def test_subtract_invalid_values(self):
-        """Test subtracting outside range values for a and b."""
+        """Test subtracting outside range values for a and b, to kill mutants."""
         calc = Calculator()
         with pytest.raises(InvalidInputException):
             calc.subtract(1000001, 1)
@@ -217,7 +217,7 @@ class TestInputException:
             calc.subtract(1, 1000001)
 
     def test_multiply_invalid_values(self):
-        """Test multiplying outside range values for a and b."""
+        """Test multiplying outside range values for a and b, to kill mutants."""
         calc = Calculator()
         with pytest.raises(InvalidInputException):
             calc.multiply(1000001, 1)
@@ -225,7 +225,7 @@ class TestInputException:
             calc.multiply(1, 1000001)
 
     def test_divide_invalid_values(self):
-        """Test dividing outside range values for a and b."""
+        """Test dividing outside range values for a and b, to kill mutants."""
         calc = Calculator()
         with pytest.raises(InvalidInputException):
             calc.divide(1000001, 1)
