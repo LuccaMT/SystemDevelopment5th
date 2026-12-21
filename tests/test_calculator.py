@@ -126,7 +126,6 @@ class TestSubtraction:
         assert result == expected
 
 
-
 class TestMultiplication:
     """Tests for the multiply method."""
 
@@ -145,7 +144,6 @@ class TestMultiplication:
         assert result == expected
 
 
-
 class TestDivision:
     """Tests for the divide method."""
 
@@ -162,7 +160,6 @@ class TestDivision:
 
         # Assert
         assert result == expected
-
 
     def test_divide_zero(self):
         """Test dividing value zero."""
@@ -188,7 +185,7 @@ class TestInputException:
         a = 10000001
         b = 1
         with pytest.raises(expected) as excp_msg:
-            calc.add(a,b)
+            calc.add(a, b)
         assert str(excp_msg.value) == "Input outside range"
 
     def test_raise_exception_neg_limit(self):
@@ -206,7 +203,7 @@ class TestInputException:
         calc = Calculator()
         a = 1000000
         b = -1000000
-        assert calc.add(a,b) == 0
+        assert calc.add(a, b) == 0
 
     def test_subtract_invalid_values(self):
         """Test subtracting outside range values for a and b, to kill mutants."""

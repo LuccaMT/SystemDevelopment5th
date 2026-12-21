@@ -5,6 +5,7 @@ A simple calculator module with basic arithmetic operations.
 
 class InvalidInputException(Exception):
     """Exception raised when input values are outside the valid range."""
+
     pass
 
 
@@ -25,7 +26,7 @@ class Calculator:
         """
         for value in values:
             if value < self.MIN_VALUE or value > self.MAX_VALUE:
-                raise InvalidInputException('Input outside range')
+                raise InvalidInputException("Input outside range")
 
     def add(self, a, b):
         """Add two numbers.
@@ -93,8 +94,3 @@ class Calculator:
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a / b
-
-
-
-
-
